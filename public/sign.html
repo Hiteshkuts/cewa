@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User/Admin Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      color: #333;
+    }
+    .main-container {
+      display: flex;
+      max-width: 900px;
+      margin: 50px auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .form-container {
+      flex: 1;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: #fff;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .toggle-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .toggle-buttons button {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .toggle-buttons button.active,
+    .toggle-buttons button:hover {
+      background: #fff;
+      color: #764ba2;
+    }
+    .form-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .form-container input {
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+    .form-container input:focus {
+      background: rgba(255, 255, 255, 0.3);
+      outline: none;
+    }
+    .form-container input::placeholder {
+      color: #ddd;
+    }
+    .form-container button[type="submit"] {
+      padding: 12px;
+      background: #fff;
+      color: #764ba2;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .form-container button[type="submit"]:hover {
+      background: #f1f1f1;
+    }
+    .form-container .forgot-password {
+      font-size: 12px;
+      color: #eee;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+    .form-container .forgot-password:hover {
+      color: #ddd;
+    }
+    .image-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .fade-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .fade-image.active {
+      opacity: 1;
+    }
+    .error {
+      color: #ffaaaa;
+      font-size: 12px;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(102, 126, 234, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .modal-content {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 30px 40px;
+      border-radius: 16px;
+      width: 350px;
+      max-width: 90%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      color: #fff;
+      text-align: center;
+      font-weight: 600;
+      user-select: none;
+    }
+    .modal-content h2 {
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .modal-content input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 25px;
+      border: none;
+      font-size: 14px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+    .modal-content input::placeholder {
+      color: #eee;
+    }
+    .modal-content input:focus {
+      background: rgba(255, 255, 255, 0.5);
+    }
+    .modal-content button[type='submit'] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 25px;
+      border: none;
+      background-color: #fff;
+      color: #764ba2;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .modal-content button[type='submit']:hover {
+      background-color: #f1f1f1;
+    }
+    .close-button {
+      margin-top: 15px;
+      background: transparent;
+      border: none;
+      color: #ddd;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .close-button:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+    .modal-content .success {
+      color: #90ee90;
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <div class="form-container">
+      <div class="logo">LOGO</div>
+      <div class="toggle-buttons">
+        <button id="userLoginBtn" class="active">MEMBER LOGIN</button>
+        <button id="adminLoginBtn">ADMIN LOGIN</button>
+      </div>
+      <form id="mainForm">
+        <input type="tel" id="phone" placeholder="Your Phone Number" maxlength="10" />
+        <span id="phoneError" class="error"></span>
+        <input type="password" id="password" placeholder="Your Password" />
+        <span id="passwordError" class="error"></span>
+        <button type="submit" id="submitBtn">MEMBER LOGIN</button>
+      </form>
+      <p class="forgot-password" onclick="openModal()">Forget your password?</p>
+    </div>
+    <div class="image-container">
+      <img src="assets/train1.jpg" class="fade-image active" id="img1" />
+      <img src="assets/train2.jpg" class="fade-image" id="img2" />
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal" style="display: none;" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h2>Reset Password</h2>
+      <form id="forgotForm">
+        <input type="tel" id="forgotPhone" placeholder="Enter your phone number" maxlength="10" />
+        <span id="forgotError" class="error"></span>
+        <span id="forgotSuccess" class="success"></span>
+        <button type="submit">Send Reset Link</button>
+      </form>
+      <button class="close-button" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const userLoginBtn = document.getElementById('userLoginBtn');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const phone = document.getElementById('phone');
+    const password = document.getElementById('password');
+    const phoneError = document.getElementById('phoneError');
+    const passwordError = document.getElementById('passwordError');
+    let isAdminLogin = false;
+
+    userLoginBtn.onclick = () => {
+      isAdminLogin = false;
+      userLoginBtn.classList.add('active');
+      adminLoginBtn.classList.remove('active');
+      submitBtn.textContent = 'MEMBER LOGIN';
+    };
+
+    adminLoginBtn.onclick = () => {
+      isAdminLogin = true;
+      adminLoginBtn.classList.add('active');
+      userLoginBtn.classList.remove('active');
+      submitBtn.textContent = 'ADMIN LOGIN';
+    };
+
+    document.getElementById('mainForm').onsubmit = (e) => {
+      e.preventDefault();
+      phoneError.textContent = '';
+      passwordError.textContent = '';
+
+      const phoneVal = phone.value.trim();
+      const passwordVal = password.value.trim();
+      const phoneRegex = /^\d{10}$/;
+      let valid = true;
+
+      if (!phoneVal) {
+        phoneError.textContent = 'Phone number is required';
+        valid = false;
+      } else if (!phoneRegex.test(phoneVal)) {
+        phoneError.textContent = 'Enter a valid 10-digit phone number';
+        valid = false;
+      }
+
+      if (!passwordVal) {
+        passwordError.textContent = 'Password is required';
+        valid = false;
+      } else if (passwordVal.length < 6) {
+        passwordError.textContent = 'Password must be at least 6 characters';
+        valid = false;
+      }
+
+      if (valid) {
+        fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: phoneVal,
+            password: passwordVal,
+            role: isAdminLogin ? 'admin' : 'member',
+          }),
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.success) {
+            window.location.href = data.redirectTo; // Redirect to the appropriate dashboard
+          } else {
+            passwordError.textContent = data.error || 'Login failed';
+          }
+        })
+        .catch(() => {
+          passwordError.textContent = 'Server error';
+        });
+      }
+    };
+
+    function openModal() {
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    document.getElementById('forgotForm').onsubmit = function(e) {
+      e.preventDefault();
+      const forgotPhone = document.getElementById('forgotPhone');
+      const forgotError = document.getElementById('forgotError');
+      const forgotSuccess = document.getElementById('forgotSuccess');
+      forgotError.textContent = '';
+      forgotSuccess.textContent = '';
+
+      const val = forgotPhone.value.trim();
+      const phoneRegex = /^\d{10}$/;
+      if (!val) {
+        forgotError.textContent = 'Phone number is required';
+      } else if (!phoneRegex.test(val)) {
+        forgotError.textContent = 'Invalid phone number';
+      } else {
+        forgotSuccess.textContent = 'Password reset instructions sent to your number.';
+        forgotPhone.value = '';
+      }
+    };
+
+    let currentImage = 0;
+    setInterval(() => {
+      currentImage = currentImage === 0 ? 1 : 0;
+      document.getElementById('img1').classList.toggle('active', currentImage === 0);
+      document.getElementById('img2').classList.toggle('active', currentImage === 1);
+    }, 3000);
+  </script>
+</body>
+</html>

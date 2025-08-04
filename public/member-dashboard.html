@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Member Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .details {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome, Member!</h1>
+  <div class="details" id="memberDetails">
+    <!-- Member info will be displayed here -->
+  </div>
+
+  <script>
+    const member = JSON.parse(localStorage.getItem('member'));
+
+    if (member) {
+      document.getElementById('memberDetails').innerHTML = `
+        <p><strong>Name:</strong> ${member.name}</p>
+        <p><strong>Phone:</strong> ${member.phone}</p>
+        <p><strong>Email:</strong> ${member.email}</p>
+      `;
+    } else {
+      // Redirect if not logged in
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

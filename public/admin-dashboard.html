@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-top: 40px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 20px;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background: #007bff;
+      color: white;
+    }
+    button {
+      padding: 5px 10px;
+      margin-right: 5px;
+      cursor: pointer;
+      border: none;
+      border-radius: 3px;
+    }
+    .approve {
+      background-color: #28a745;
+      color: white;
+    }
+    .reject {
+      background-color: #dc3545;
+      color: white;
+    }
+    .disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Membership Applications</h2>
+  <table id="applicationsTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Father's Name</th>
+        <th>Mobile</th>
+        <th>Email</th>
+        <th>Designation</th>
+        <th>DOB</th>
+        <th>Membership Type</th>
+        <th>Place</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <!-- Application rows go here -->
+    </tbody>
+  </table>
+
+  <h2>Approved Members</h2>
+  <table id="approvedTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="approvedBody">
+      <!-- Approved members go here -->
+    </tbody>
+  </table>
+
+  <h2>Rejected Members</h2>
+  <table id="rejectedTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody id="rejectedBody">
+      <!-- Rejected members go here -->
+    </tbody>
+  </table>
+
+  <script>
+    function formatDate(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const year = date.getFullYear();
+      return `${day}-${month}-${year}`;
+    }
+
+    function addApprovedMember(app) {
+      const approvedBody = document.getElementById('approvedBody');
+      approvedBody.insertAdjacentHTML('beforeend', `
+        <tr>
+          <td>${app.id}</td>
+          <td>${app.name}</td>
+          <td>${app.email}</td>
+          <td>Approved</td>
+        </tr>
+      `);
+    }
+
+    function addRejectedMember(app, reason) {
+      const rejectedBody = document.getElementById('rejectedBody');
+      rejectedBody.insertAdjacentHTML('beforeend', `
+        <tr>
+          <td>${app.id}</td>
+          <td>${app.name}</td>
+          <td>${app.email}</td>
+          <td>Rejected</td>
+          <td>${reason}</td>
+        </tr>
+      `);
+    }
+
+    fetch('/admin/members')
+      .then(res => res.json())
+      .then(data => {
+        const tableBody = document.getElementById('tableBody');
+        if (data.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="11">No applications found.</td></tr>';
+        } else {
+          data.forEach(app => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${app.id}</td>
+              <td>${app.name}</td>
+              <td>${app.father_name}</td>
+              <td>${app.mobile}</td>
+              <td>${app.email}</td>
+              <td>${app.designation}</td>
+              <td>${formatDate(app.dob)}</td>
+              <td>${app.membership_type}</td>
+              <td>${app.place}</td>
+              <td>${formatDate(app.date)}</td>
+              <td>
+                <button class="approve">Approve</button>
+                <button class="reject">Reject</button>
+              </td>
+            `;
+
+            const approveBtn = row.querySelector('.approve');
+            const rejectBtn = row.querySelector('.reject');
+
+            const disableButtons = () => {
+              approveBtn.classList.add('disabled');
+              approveBtn.disabled = true;
+              rejectBtn.classList.add('disabled');
+              rejectBtn.disabled = true;
+            };
+
+            approveBtn.addEventListener('click', () => {
+              if (!approveBtn.disabled) {
+                addApprovedMember(app);
+                disableButtons();
+              }
+            });
+
+            rejectBtn.addEventListener('click', () => {
+              if (!rejectBtn.disabled) {
+                const reason = prompt(`Enter rejection reason for ${app.name}:`);
+                if (reason && reason.trim() !== '') {
+                  addRejectedMember(app, reason.trim());
+                  disableButtons();
+                } else {
+                  alert('Rejection reason is required.');
+                }
+              }
+            });
+
+            tableBody.appendChild(row);
+          });
+        }
+      })
+      .catch(err => {
+        console.error('Error fetching applications:', err);
+        document.getElementById('tableBody').innerHTML = '<tr><td colspan="11">Error loading data.</td></tr>';
+      });
+  </script>
+</body>
+</html>

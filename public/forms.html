@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CEWA Membership Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0eafc, #cfdef3);
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      background: #ffffff;
+      padding: 30px;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #34495e;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-size: 1em;
+    }
+    input:focus, textarea:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 8px rgba(0,123,255,0.2);
+      outline: none;
+    }
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+    button {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #0056b3, #004080);
+      transform: translateY(-2px);
+    }
+    .error {
+      color: #e74c3c;
+      font-size: 0.95em;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: #fcebea;
+      border-left: 4px solid #e74c3c;
+      border-radius: 4px;
+    }
+    input[type="file"] {
+      padding: 6px;
+      background: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="text-align: center; color: #28a745; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">
+  CEWA Membership Form
+</h1>
+
+    <form id="membershipForm" action="http://localhost:5000/submit" method="post" enctype="multipart/form-data">
+      <div id="errorMessages" class="error"></div>
+
+      <!-- Basic Fields -->
+      <label>Name:</label>
+      <input type="text" name="name" required>
+
+      <label>Father’s/Husband’s Name:</label>
+      <input type="text" name="fatherName" required>
+
+      <label>Permanent Address:</label>
+      <input type="text" name="permanentAddress" required>
+
+      <label>Correspondence Address:</label>
+      <input type="text" name="correspondenceAddress" required>
+
+      <label>Designation:</label>
+      <input type="text" name="designation" required>
+
+      <label>Mobile No.:</label>
+      <input type="tel" name="mobile" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <label>Date of Birth:</label>
+      <input type="date" name="dob" required>
+
+      <label>Membership Type:</label>
+      <div class="radio-group">
+        <label><input type="radio" name="membership_type" value="Associate" required> Associate</label>
+        <label><input type="radio" name="membership_type" value="Life"> Life</label>
+      </div>
+
+      <!-- Documents -->
+      <label>Proof of Employment (CRIS ID Card):</label>
+      <input type="file" name="employmentProof" required>
+
+      <label>Residence Proof:</label>
+      <input type="file" name="residenceProof" required>
+
+      <label>DOB Proof:</label>
+      <input type="file" name="dobProof" required>
+
+      <label>DD/Cheque:</label>
+      <input type="file" name="ddCheque" required>
+
+      <label>Photos (multiple):</label>
+      <input type="file" name="photos" multiple>
+
+      <label>DD/Cheque Details:</label>
+      <textarea name="dd_details" required></textarea>
+
+      <label>Proposer:</label>
+      <input type="text" name="proposer" required>
+
+      <label>Place:</label>
+      <input type="text" name="place" required>
+
+      <label>Date:</label>
+      <input type="date" name="date" required>
+<h2 className="font-semibold mb-2">Declarations</h2>
+              <ul className="list-disc pl-6 text-sm">
+                <li>I am more than 21 years old</li>
+                <li>I subscribe to aims and by-laws of CEWA</li>
+                <li>No criminal charges or unsound mind</li>
+                <li>Will abide by CEWA rules</li>
+                <li>No conviction for moral turpitude</li>
+              </ul>
+
+              <h2 className="font-semibold mb-2">Documents Required (Self Attested)</h2>
+              <ul className="list-disc pl-6 text-sm">
+                <li>Proof of employment (CRIS ID card)</li>
+                <li>Residence proof (Aadhaar / Viter ID / Electricity bill)</li>
+                <li>Date of Birth proof(PAN / Aadhaar)</li>
+                <li>DD/Cheque of Rs. 800 or Rs. 15000</li>
+                <li>passport-size photographs</li>
+              </ul>
+      <!-- Declaration -->
+     <div style="text-align: right; margin-bottom: 15px;">
+  <label for="agree" style="display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
+    <input type="checkbox" id="agree" name="agree" required>
+    I agree to the declarations.
+  </label>
+</div>
+
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+ <script>
+  document.getElementById('membershipForm').addEventListener('submit', async function(e) {
+    e.preventDefault();  // prevent default form submission
+
+    const errors = [];
+    const namePattern = /^[A-Za-z\s]+$/;
+    const mobilePattern = /^[6-9]\d{9}$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const name = this.name.value.trim();
+    const fatherName = this.fatherName.value.trim();
+    const proposer = this.proposer.value.trim();
+    const mobile = this.mobile.value.trim();
+    const email = this.email.value.trim();
+
+    if (!namePattern.test(name)) {
+      errors.push("Name should contain only letters and spaces.");
+    }
+    if (!namePattern.test(fatherName)) {
+      errors.push("Father’s/Husband’s Name should contain only letters and spaces.");
+    }
+    if (!namePattern.test(proposer)) {
+      errors.push("Proposer Name should contain only letters and spaces.");
+    }
+    if (!mobilePattern.test(mobile)) {
+      errors.push("Mobile number must be a valid 10-digit number starting with 6-9.");
+    }
+    if (!emailPattern.test(email)) {
+      errors.push("Email must be a valid email address.");
+    }
+
+    const errorDiv = document.getElementById('errorMessages');
+    errorDiv.innerHTML = "";
+    if (errors.length > 0) {
+      errors.forEach(error => {
+        const p = document.createElement('p');
+        p.textContent = error;
+        errorDiv.appendChild(p);
+      });
+      return;
+    }
+
+    // If validation passes, submit the form using Fetch API
+    const formData = new FormData(this);
+
+    try {
+      const response = await fetch(this.action, {
+        method: this.method,
+        body: formData
+      });
+
+      if (response.ok) {
+        // Redirect to index.html on success
+        window.location.href = '/index.html';
+      } else {
+        const result = await response.json();
+        errorDiv.textContent = result.message || "Submission failed.";
+      }
+    } catch (error) {
+      errorDiv.textContent = "An error occurred. Please try again.";
+    }
+  });
+</script>
+
+</body>
+</html>
